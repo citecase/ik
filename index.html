@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Kanoon Search Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 flex items-center justify-center p-4 text-slate-900">
+
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+        
+        <!-- Simplified Title Section -->
+        <div class="p-6 pb-0 text-center">
+            <div class="flex items-center justify-center gap-2 mb-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/></svg>
+                <h1 class="text-xl font-bold text-slate-800">Indian Kanoon Search</h1>
+            </div>
+            <p class="text-sm text-slate-500 font-medium">Supreme Court Orders</p>
+            <div class="h-px bg-slate-100 w-full mt-4"></div>
+        </div>
+
+        <!-- Form -->
+        <form id="searchForm" class="p-6 space-y-6">
+            
+            <!-- Keyword Buttons Selection -->
+            <div class="space-y-3">
+                <label class="text-sm font-semibold text-slate-700 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+                    Quick Keywords
+                </label>
+                <div id="keywordButtons" class="flex flex-wrap gap-2 max-h-40 overflow-y-auto p-1 custom-scrollbar">
+                    <!-- Buttons injected by JS -->
+                </div>
+            </div>
+
+            <!-- Manual Input -->
+            <div class="space-y-2">
+                <label class="text-sm font-semibold text-slate-700 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    Active Search Query
+                </label>
+                <input
+                    type="text"
+                    id="keywordsInput"
+                    value="scc"
+                    placeholder="Type or select a keyword..."
+                    class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all text-slate-800 font-medium"
+                >
+            </div>
+
+            <!-- Date Grid -->
+            <div class="grid grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-slate-700 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        From
+                    </label>
+                    <input
+                        type="date"
+                        id="fromDate"
+                        value="2026-01-01"
+                        class="w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all text-sm"
+                    >
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-sm font-semibold text-slate-700 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        To
+                    </label>
+                    <input
+                        type="date"
+                        id="toDate"
+                        value="2026-01-19"
+                        class="w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all text-sm"
+                    >
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <button
+                type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-bold py-4 px-6 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-200 group"
+            >
+                Search Indian Kanoon
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </button>
+        </form>
+
+        <!-- Info Box -->
+        <div class="px-6 pb-6 text-center">
+            <div class="bg-slate-50 border border-slate-100 rounded-lg p-3">
+                <p class="text-[11px] text-slate-500 leading-relaxed italic">
+                    Searches are targeted at <strong>Supreme Court Orders</strong> by default.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const keywordOptions = [
+            'SCC', 'INSC', 'unconstitutional', 'fundamental', 'sex', 
+            'arbitration', 'AIR', 'the act', 'contempt', 'discrimination', 
+            'insolvency', 'ultra vires', 'freedom', 'religion'
+        ];
+
+        const keywordContainer = document.getElementById('keywordButtons');
+        const inputField = document.getElementById('keywordsInput');
+        const searchForm = document.getElementById('searchForm');
+
+        // Function to create and render buttons
+        function renderButtons() {
+            const currentVal = inputField.value.toLowerCase();
+            keywordContainer.innerHTML = '';
+            
+            keywordOptions.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = opt;
+                
+                const isActive = currentVal === opt.toLowerCase();
+                
+                btn.className = `px-3 py-1.5 rounded-full text-xs font-medium transition-all border ${
+                    isActive 
+                    ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-100' 
+                    : 'bg-white text-slate-600 border-slate-200 hover:border-blue-400 hover:text-blue-600'
+                }`;
+
+                btn.onclick = () => {
+                    inputField.value = opt;
+                    renderButtons();
+                };
+                
+                keywordContainer.appendChild(btn);
+            });
+        }
+
+        // Handle manual typing to update button highlight
+        inputField.oninput = renderButtons;
+
+        // Search logic
+        searchForm.onsubmit = (e) => {
+            e.preventDefault();
+            
+            const keywords = inputField.value.trim();
+            const rawFrom = document.getElementById('fromDate').value;
+            const rawTo = document.getElementById('toDate').value;
+
+            const formatDate = (dateStr) => {
+                if (!dateStr) return '';
+                const [year, month, day] = dateStr.split('-');
+                return `${parseInt(day)}-${parseInt(month)}-${year}`;
+            };
+
+            const formattedFrom = formatDate(rawFrom);
+            const formattedTo = formatDate(rawTo);
+            const cleanKeywords = keywords.replace(/\s+/g, '+');
+            
+            const formInput = `${cleanKeywords}++doctypes%3A+scorders+fromdate%3A+${formattedFrom}+todate%3A+${formattedTo}`;
+            const searchUrl = `https://indiankanoon.org/search/?formInput=${formInput}`;
+            
+            window.open(searchUrl, '_blank');
+        };
+
+        // Initial render
+        renderButtons();
+    </script>
+</body>
+</html>
